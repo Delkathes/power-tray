@@ -216,7 +216,12 @@ mod tests {
             assert_eq!(pixel(&rgba, 0, 0)[3], 0);
             assert_eq!(pixel(&rgba, SIZE - 1, SIZE - 1)[3], 0);
             assert_eq!(pixel(&rgba, 4, 16)[3], 255);
-            let opaque = rgba.chunks_exact(4).filter(|pixel| pixel[3] == 255).count();
+            let opaque = rgba
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .filter(|pixel| pixel[3] == 255)
+                .count();
             assert!((560..=680).contains(&opaque), "opaque pixels: {opaque}");
         }
     }
@@ -226,7 +231,9 @@ mod tests {
         for tier in ALL {
             let rgba = render_rgba(tier);
             assert!(
-                rgba.chunks_exact(4)
+                rgba.as_chunks::<4>()
+                    .0
+                    .iter()
                     .any(|pixel| pixel[3] > 0 && pixel[3] < 255)
             );
         }
@@ -251,7 +258,9 @@ mod tests {
         for tier in ALL {
             let rgba = render_rgba(tier);
             let light = rgba
-                .chunks_exact(4)
+                .as_chunks::<4>()
+                .0
+                .iter()
                 .filter(|pixel| {
                     pixel[0] > 200 && pixel[1] > 200 && pixel[2] > 200 && pixel[3] == 255
                 })
@@ -276,7 +285,7 @@ mod tests {
             let rgba = render_at(size, Some(Tier::Balanced));
             assert_eq!(rgba.len(), (size * size * 4) as usize);
             assert_eq!(pixel(&rgba, 0, 0)[3], 0);
-            assert!(rgba.chunks_exact(4).any(|pixel| pixel[3] == 255));
+            assert!(rgba.as_chunks::<4>().0.iter().any(|pixel| pixel[3] == 255));
         }
     }
 

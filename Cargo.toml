@@ -7,7 +7,6 @@ description = "Windows system tray utility for switching power plans"
 authors = ["Nicolas Canon"]
 license = "MIT"
 repository = "https://github.com/Delkathes/power-tray"
-homepage = "https://github.com/Delkathes/power-tray"
 readme = "README.md"
 publish = false
 

@@ -74,8 +74,10 @@ fn read_value() -> Option<String> {
 
     let length = (size as usize).min(buffer.len()) / 2;
     let units: Vec<u16> = buffer[..length * 2]
-        .chunks_exact(2)
-        .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|pair| u16::from_le_bytes(*pair))
         .collect();
     let end = units
         .iter()
